@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eco Bridal | Control de Vestidos</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <h1>EcoBridal</h1>
+        <p>Control de vestidos y sesiones de foto</p>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="openFormBtn" class="btn primary">+ Agregar vestido</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="filters-panel">
+        <div class="search-group">
+          <label for="searchInput">Buscar vestido</label>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Buscar por nombre, talla, condición o modelo..."
+          />
+        </div>
+
+        <div class="filter-group">
+          <label for="statusFilter">Estatus</label>
+          <select id="statusFilter">
+            <option value="todos">Todos</option>
+            <option value="pendiente">Pendiente</option>
+            <option value="fotografiado">Fotografiado</option>
+            <option value="no-foto">No fotografiado</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="modelFilter">Modelo</label>
+          <select id="modelFilter">
+            <option value="todas">Todas</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="sizeFilter">Talla</label>
+          <select id="sizeFilter">
+            <option value="todas">Todas</option>
+            <option value="0">0</option>
+            <option value="2">2</option>
+            <option value="4">4</option>
+            <option value="4-6">4-6</option>
+            <option value="6">6</option>
+            <option value="8">8</option>
+            <option value="10">10</option>
+            <option value="12">12</option>
+            <option value="14">14</option>
+            <option value="16">16</option>
+            <option value="18">18</option>
+            <option value="20">20</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="summary-panel">
+        <div class="summary-card">
+          <span class="summary-title">Total vestidos</span>
+          <strong id="totalDresses">0</strong>
+        </div>
+
+        <div class="summary-card">
+          <span class="summary-title">Fotografiados</span>
+          <strong id="totalShot">0</strong>
+        </div>
+
+        <div class="summary-card">
+          <span class="summary-title">Pendientes</span>
+          <strong id="totalPending">0</strong>
+        </div>
+
+        <div class="summary-card">
+          <span class="summary-title">No fotografiado</span>
+          <strong id="totalNoPhoto">0</strong>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-header">
+          <h2>Vestidos</h2>
+          <p id="resultsCount">Mostrando 0 resultados</p>
+        </div>
+
+        <div id="dressGrid" class="dress-grid"></div>
+      </section>
+    </main>
+
+    <div id="dressModal" class="modal hidden">
+      <div class="modal-overlay" id="closeModalOverlay"></div>
+
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modalTitle">Agregar vestido</h2>
+          <button id="closeModalBtn" class="icon-btn" aria-label="Cerrar">
+            ×
+          </button>
+        </div>
+
+        <form id="dressForm" class="dress-form">
+          <input type="hidden" id="dressId" />
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="dressName">Nombre del vestido</label>
+              <input type="text" id="dressName" required />
+            </div>
+
+            <div class="form-group">
+              <label for="dressSize">Talla</label>
+              <input
+                type="text"
+                id="dressSize"
+                placeholder="Ej. 4, 4-6, 14/16"
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="dressCondition">Condición</label>
+              <select id="dressCondition">
+                <option value="nuevo">Nuevo</option>
+                <option value="usado">Usado</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="dressStatus">Estatus de foto</label>
+              <select id="dressStatus">
+                <option value="pendiente">Pendiente</option>
+                <option value="fotografiado">Fotografiado</option>
+                <option value="no-foto">No fotografiado</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="dressNotes">Notas</label>
+            <textarea
+              id="dressNotes"
+              rows="3"
+              placeholder="Observaciones, detalles, comentarios..."
+            ></textarea>
+          </div>
+
+          <fieldset class="photo-fieldset">
+            <legend>Fotos del vestido</legend>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="photoFront">Foto frente (URL)</label>
+                <input type="text" id="photoFront" placeholder="https://..." />
+              </div>
+
+              <div class="form-group">
+                <label for="photoBack">Foto espalda (URL)</label>
+                <input type="text" id="photoBack" placeholder="https://..." />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="photoDetail">Foto detalle (URL)</label>
+              <input type="text" id="photoDetail" placeholder="https://..." />
+            </div>
+          </fieldset>
+
+          <fieldset class="model-fieldset">
+            <legend>Modelos</legend>
+
+            <div id="modelsContainer">
+              <div class="model-item">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Nombre de la modelo</label>
+                    <input
+                      type="text"
+                      class="model-name"
+                      placeholder="Ej. Heidy"
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label>Foto de la modelo (URL)</label>
+                    <input
+                      type="text"
+                      class="model-photo"
+                      placeholder="https://..."
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" id="addModelBtn" class="btn secondary">
+              + Agregar modelo
+            </button>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="button" id="cancelBtn" class="btn ghost">
+              Cancelar
+            </button>
+            <button type="submit" class="btn primary">Guardar vestido</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <template id="dressCardTemplate">
+      <article class="dress-card">
+        <div class="dress-gallery">
+          <img class="main-dress-photo" src="" alt="Foto del vestido" />
+          <div class="thumb-row">
+            <img class="thumb thumb-front" src="" alt="Foto frente" />
+            <img class="thumb thumb-back" src="" alt="Foto espalda" />
+            <img class="thumb thumb-detail" src="" alt="Foto detalle" />
+          </div>
+        </div>
+
+        <div class="dress-info">
+          <div class="dress-top">
+            <h3 class="dress-title"></h3>
+            <span class="dress-status badge"></span>
+          </div>
+
+          <p class="dress-meta">
+            <span
+              ><strong>Talla:</strong> <span class="dress-size"></span
+            ></span>
+            <span
+              ><strong>Condición:</strong> <span class="dress-condition"></span
+            ></span>
+          </p>
+
+          <div class="model-switcher">
+            <label>Modelo</label>
+            <select class="model-select"></select>
+          </div>
+
+          <div class="model-preview">
+            <img class="model-preview-img" src="" alt="Foto de la modelo" />
+            <p class="model-preview-name"></p>
+          </div>
+
+          <p class="dress-notes"></p>
+
+          <div class="dress-actions">
+            <button class="btn secondary edit-btn" type="button">Editar</button>
+            <button class="btn primary toggle-status-btn" type="button">
+              Cambiar estatus
+            </button>
+            <button class="btn ghost delete-btn" type="button">
+              Eliminar vestido
+            </button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <div id="imagePreviewModal" class="image-preview-modal hidden">
+      <div class="image-preview-overlay" id="closeImagePreviewOverlay"></div>
+
+      <div class="image-preview-content">
+        <button
+          id="closeImagePreviewBtn"
+          class="image-preview-close"
+          aria-label="Cerrar preview"
+          type="button"
+        >
+          ×
+        </button>
+
+        <img id="imagePreviewFull" src="" alt="Preview de la foto" />
+      </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
